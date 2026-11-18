@@ -8,6 +8,7 @@
     "dx",
     "state",
     "hook",
-    "lib"
+    "lib",
+    "layout"
   ]
 }
