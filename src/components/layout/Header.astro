@@ -1,0 +1,17 @@
+---
+import HeaderLeft from './HeaderLeft.astro';
+import HeaderRight from './HeaderRight.astro';
+import { HeaderSearchBar } from './HeaderSearchBar';
+
+const searchQuery = Astro.url.searchParams.get('search') ?? undefined
+---
+
+<header class='fixed top-0 z-10 w-full h-14 bg-base-dark'>
+  <nav class='flex items-center md:grid md:place-items-center md:grid-cols-[208px_1fr_208px]'>
+    <HeaderLeft />
+    <section class='hidden md:flex flex-1 items-center justify-center gap-4 h-full w-full min-w-fit max-w-full'>
+      <HeaderSearchBar />
+    </section>
+    <HeaderRight />
+  </nav>
+</header>
