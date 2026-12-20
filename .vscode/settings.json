@@ -9,6 +9,7 @@
     "state",
     "hook",
     "lib",
-    "layout"
+    "layout",
+    "deps"
   ]
 }
