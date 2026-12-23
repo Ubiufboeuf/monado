@@ -88,6 +88,12 @@
   }
 }
 
+@custom-variant sidebar-open {
+  &:where(:has(#sidebar-state:checked) *) {
+    @slot;
+  }
+}
+
 :root {
   color-scheme: dark;
   font-family: 'Roboto', Roboto, system-ui;
