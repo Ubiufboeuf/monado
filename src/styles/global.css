@@ -2,6 +2,8 @@
 
 @font-face {
   font-family: Roboto;
+  font-display: swap;
+  font-weight: 100 900;
   src:
     local('Roboto'),
     url('/Roboto.woff2');
