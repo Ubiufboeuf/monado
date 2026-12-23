@@ -1,7 +1,19 @@
 ---
 import Layout from '../layouts/Layout.astro'
+import { SidebarMini } from '@/components/layout/SidebarMini'
+import { Sidebar } from '@/components/layout/Sidebar'
+import { HomeContent } from '@/components/home/HomeContent'
+
+const path = Astro.url.pathname
 ---
 
 <Layout scrollbarStable>
-	<a href='/watch?v=798etN3reyk'>watch 798etN3reyk</a>
+	<main class='h-full w-full pt-14 pl-smw'>
+		<Sidebar pathname={path} client:load />
+		<SidebarMini pathname={path} client:load />
+		
+		<section class='h-full w-full'>
+			<HomeContent client:load />
+		</section>
+	</main>
 </Layout>
