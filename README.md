@@ -1,46 +1,37 @@
-# Astro Starter Kit: Basics
+# Monado
 
-```sh
-bun create astro@latest -- --template basics
+Monado es una plataforma multimedia para explorar y reproducir contenido alojado en un servidor propio, con un enfoque en el rendimiento, la simplicidad y la experiencia de usuario.
+
+## Características
+
+- Reproducción multimedia mediante MPEG-DASH.
+- Catálogo con metadatos y miniaturas.
+- Paginación por cursor.
+- Navegación sin recargas de página.
+- Interfaz adaptable a dispositivos móviles y de escritorio.
+
+## Tecnologías
+
+- Astro
+- Preact
+- TypeScript
+- Tailwind CSS
+- Bun
+
+## Desarrollo
+
+```bash
+bun install
+bun run dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Producción
 
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
+```bash
+bun run build
+bun run preview
 ```
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+## Estado del proyecto
 
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `bun install`             | Installs dependencies                            |
-| `bun dev`             | Starts local dev server at `localhost:4321`      |
-| `bun build`           | Build your production site to `./dist/`          |
-| `bun preview`         | Preview your build locally, before deploying     |
-| `bun astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `bun astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Monado se encuentra en desarrollo activo. La versión 0.1.0 constituye su primera versión funcional.
