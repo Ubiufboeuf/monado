@@ -8,4 +8,4 @@ export const ENDPOINTS = {
   AVATARS: `${API_URL}/avatars`
 } as const
 
-export const VIDEOS_LIMIT_PER_REQUEST = 12
+export const VIDEOS_LIMIT_PER_REQUEST = 120

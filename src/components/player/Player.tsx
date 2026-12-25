@@ -1,6 +1,6 @@
 import { getManifest } from '@/lib/api'
 import { useEffect, useRef, useState } from 'preact/hooks'
-import shaka from 'shaka-player/dist/shaka-player.compiled.js'
+import shaka from 'shaka-player'
 import { Keybinds } from '../Keybinds'
 import { backwardSeconds, backwardTime, forwardSeconds, forwardTime, moveToVideoFraction, toggleCinemaMode, toggleFullScreen, togglePlayState } from '@/lib/player/playerActions'
 import { usePlayerStore } from '@/stores/usePlayerStore'
