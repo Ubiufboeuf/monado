@@ -30,6 +30,8 @@ interface PlayerStore {
 
   player: shaka.Player | undefined
   setPlayer: (qualities: shaka.Player | undefined) => void
+
+  resetPlayback: () => void
 }
 
 export const usePlayerStore = create<PlayerStore>((set) => ({
@@ -58,5 +60,15 @@ export const usePlayerStore = create<PlayerStore>((set) => ({
   setDuration: (duration) => set({ duration }),
 
   player: undefined,
-  setPlayer: (player) => set({ player })
+  setPlayer: (player) => set({ player }),
+
+  resetPlayback: () => set({
+    element: undefined,
+    player: undefined,
+    metadata: undefined,
+    duration: undefined,
+    currentTime: 0,
+    isPlaying: false,
+    areControlsVisible: true
+  })
 }))

@@ -15,7 +15,7 @@ if (!id) return Astro.redirect('/')
     desktop:cinema:lg:[grid-template-areas:"p_p""d_s"]
   '>
     <div class='[grid-area:p] w-full cinema:max-h-[70dvh] aspect-video shrink-0'>
-      <Player client:only>
+      <Player id={id} client:only>
         <div slot='fallback' class='h-full w-full desktop:tv:lg:rounded-xl bg-black' />
       </Player>
     </div>

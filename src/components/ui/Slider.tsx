@@ -14,15 +14,18 @@ interface Props {
   onSlideEnd?: (value: number) => void
 }
 
-const calculateProgress = (min: number, value: number, max: number) => (value - min) / (max - min) * 100
+function calculateProgress (min: number, value: number, max: number) {
+  if (![min, value, max].every(Number.isFinite)) return 0
+  if (max <= min) return 0
+
+  return Math.max(0, Math.min(100, (value - min) / (max - min) * 100))
+}
 
 export function Slider ({ id, class: className, color, background, stopPropagation = false, min, max, value, onSlideStart, onSlide, onSlideEnd }: Props) {
   const sliderRef = useRef<HTMLDivElement>(null)
   const [dragProgress, setDragProgress] = useState<number | null>(null)
 
-  const progress = dragProgress ?? (
-    max > min ? calculateProgress(min, value, max) : 0
-  )
+  const progress = dragProgress ?? calculateProgress(min, value, max)
 
   function slide (event: PointerEvent) {
     const slider = sliderRef.current

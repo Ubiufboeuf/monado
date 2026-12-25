@@ -1,21 +1,23 @@
 import { getManifest } from '@/lib/api'
-import { useEffect, useRef, useState } from 'preact/hooks'
+import { useEffect, useRef } from 'preact/hooks'
 import shaka from 'shaka-player'
 import { Keybinds } from '../Keybinds'
-import { backwardSeconds, backwardTime, forwardSeconds, forwardTime, moveToVideoFraction, toggleCinemaMode, toggleFullScreen, togglePlayState } from '@/lib/player/playerActions'
+import { backwardSeconds, backwardTime, debouncedHideControls, forwardSeconds, forwardTime, moveToVideoFraction, toggleCinemaMode, toggleFullScreen, togglePlayState } from '@/lib/player/playerActions'
 import { usePlayerStore } from '@/stores/usePlayerStore'
 import { Controls } from './Controls'
 import { useMetadata } from '@/hooks/useMetadata'
 
-export function Player () {
+interface Props {
+  id: string
+}
+
+export function Player ({ id }: Props) {
   const videoRef = useRef<HTMLVideoElement>(null)
   const metadata = usePlayerStore((state) => state.metadata)
   const setElement = usePlayerStore((state) => state.setElement)
   const setDuration = usePlayerStore((state) => state.setDuration)
   const setCurrentTime = usePlayerStore((state) => state.setCurrentTime)
   const setPlayer = usePlayerStore((state) => state.setPlayer)
-
-  const [id, setId] = useState<string>()
 
   useMetadata(id)
 
@@ -24,12 +26,6 @@ export function Player () {
     if (!video) return
 
     setElement(video)
-
-    const url = new URL(window.location.href)
-    const id = url.searchParams.get('v')
-
-    if (!id) return
-    setId(id)
 
     shaka.polyfill.installAll()
 
@@ -49,9 +45,12 @@ export function Player () {
     init().catch(console.error)
 
     return () => {
+      debouncedHideControls.cancel()
+      usePlayerStore.getState().resetPlayback()
+
       void player.destroy()
     }
-  }, [])
+  }, [id])
 
   useEffect(() => {
     if (!metadata) return
