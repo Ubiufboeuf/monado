@@ -7,7 +7,7 @@ interface Props {
   onLoad?: () => void
 }
 
-export function Thumbnail ({ src, decoding, loading, class: className = '', hidden, onLoad }: Props) {
+export function Image ({ src, decoding, loading, class: className = '', hidden, onLoad }: Props) {
   return (
     <img
       src={src}

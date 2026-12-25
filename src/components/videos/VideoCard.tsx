@@ -2,9 +2,10 @@ import type { Video } from '@/types/videoTypes'
 import type { TargetedEvent, TargetedMouseEvent } from 'preact'
 import { navigate } from 'astro:transitions/client'
 import { formatCompact, formatDate, formatTime } from '@/lib/formatters'
-import { Thumbnail } from '../ui/Thumbnail'
+import { Image } from '../ui/Image'
 import { useState } from 'preact/hooks'
 import { IconDots } from '../ui/Icons'
+import { ENDPOINTS } from '@/constants/api'
 
 interface Props {
   video: Video
@@ -50,13 +51,13 @@ export function VideoCard ({ video: { id, title, duration, thumbnail, views, upl
         <section class='w-full aspect-video bg-black xs:rounded-xl flex items-end justify-center relative overflow-hidden'>
           <div class='h-full w-full bg-neutral-700 relative'>
             {/* Fallback */}
-            <Thumbnail
+            <Image
               src={thumbnail}
               hidden={principalThumbnailLoaded}
             />
 
             {/* Principal */}
-            <Thumbnail
+            <Image
               src={thumbnail}
               hidden={!principalThumbnailLoaded}
               onLoad={() => setPrincipalThumbnailLoaded(true)}
@@ -76,11 +77,7 @@ export function VideoCard ({ video: { id, title, duration, thumbnail, views, upl
               onClick={navigateToCreatorChannel}
             >
               <div class='size-9 aspect-square object-contain max-h-full max-w-full rounded-full overflow-hidden bg-neutral-700'>
-                {/* { video?.uploader_id && <img
-                    src={`http://localhost:1234/avatar/${uploader_id}`} alt={'a'}
-                    class='size-full'
-                  />
-                } */}
+                <Image src={`${ENDPOINTS.AVATARS}/${creator.id}`} />
               </div>
             </button>
           </div>
