@@ -1,5 +1,5 @@
 interface Props {
-  src: string
+  src: string | undefined
   decoding?: HTMLImageElement['decoding']
   loading?: HTMLImageElement['loading']
   class?: string
@@ -8,6 +8,8 @@ interface Props {
 }
 
 export function Image ({ src, decoding, loading, class: className = '', hidden, onLoad }: Props) {
+  if (!src) return
+  
   return (
     <img
       src={src}

@@ -7,6 +7,7 @@ import { usePlayerStore } from '@/stores/usePlayerStore'
 import { Controls } from './Controls'
 import { useMetadata } from '@/hooks/useMetadata'
 import { AUTO_PLAY } from '@/constants/player'
+import { Image } from '../ui/Image'
 
 interface Props {
   id: string
@@ -76,10 +77,11 @@ export function Player ({ id }: Props) {
   }, [metadata])
 
   return (
-    <div class='relative h-full w-full desktop:tv:lg:rounded-xl overflow-hidden bg-black'>
+    <div class='relative z-0 h-full w-full desktop:tv:lg:rounded-xl overflow-hidden bg-black'>
+      <Image src={metadata?.thumbnail} class='absolute pointer-events-none select-none' />
       <video
         ref={videoRef}
-        class='absolute h-full w-full aspect-video bg-black'
+        class='absolute h-full w-full aspect-video'
         onDurationChange={() => setDuration(videoRef.current?.duration)}
         onTimeUpdate={() => setCurrentTime(videoRef.current?.currentTime)}
       />

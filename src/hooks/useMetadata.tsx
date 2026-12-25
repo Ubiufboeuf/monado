@@ -1,29 +1,41 @@
-import { ENDPOINTS } from '@/constants/api'
+import { getMetadata } from '@/services/videos'
 import { usePlayerStore } from '@/stores/usePlayerStore'
-import type { Video } from '@/types/videoTypes'
-import { useEffect } from 'preact/hooks'
-
-async function getMetadata (id: string): Promise<Video | undefined> {
-  const url = `${ENDPOINTS.METADATA}/${id}`
-  const res = await fetch(url)
-  const data = await res.json()
-
-  return data.video
-}
+import { useEffect, useState } from 'preact/hooks'
 
 export function useMetadata (id: string | undefined) {
   const metadata = usePlayerStore((state) => state.metadata)
   const setMetadata = usePlayerStore((state) => state.setMetadata)
 
-  async function loadMetadata () {
-    if (!id) return
-    const metadata = await getMetadata(id)
-    setMetadata(metadata)
-  }
-  
+  const [isReady, setIsReady] = useState(false)
+  const [error, setError] = useState<unknown>()
+
   useEffect(() => {
-    loadMetadata()
+    if (!id) return
+
+    let cancelled = false
+
+    setIsReady(false)
+    setError(undefined)
+    setMetadata(undefined)
+
+    getMetadata(id)
+      .then((metadata) => {
+        if (cancelled) return
+        if (!metadata) throw new Error('No se pudieron obtener los metadatos')
+
+        setMetadata(metadata)
+      })
+      .catch((err) => {
+        if (!cancelled) setError(err)
+      })
+      .finally(() => {
+        if (!cancelled) setIsReady(true)
+      })
+
+    return () => {
+      cancelled = true
+    }
   }, [id])
-  
-  return metadata
+
+  return { isReady, metadata, error }
 }

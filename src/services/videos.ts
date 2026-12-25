@@ -36,3 +36,18 @@ export async function getVideos ({ amount = VIDEOS_LIMIT_PER_REQUEST, cursor = n
     cursor: data.nextCursor
   }
 }
+
+export async function getMetadata (id: string): Promise<Video | undefined> {
+  const res = await fetch(`${ENDPOINTS.METADATA}/${id}`)
+  if (!res.ok) return
+
+  const data = await res.json()
+  const validation = validateVideo(data.video)
+
+  if (!validation.success) return
+
+  return {
+    ...validation.data,
+    thumbnail: `${ENDPOINTS.THUMBNAILS}/${validation.data.thumbnail}`
+  }
+}
