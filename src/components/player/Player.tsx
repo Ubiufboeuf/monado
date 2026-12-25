@@ -2,10 +2,11 @@ import { getManifest } from '@/lib/api'
 import { useEffect, useRef } from 'preact/hooks'
 import shaka from 'shaka-player'
 import { Keybinds } from '../Keybinds'
-import { backwardSeconds, backwardTime, debouncedHideControls, forwardSeconds, forwardTime, moveToVideoFraction, toggleCinemaMode, toggleFullScreen, togglePlayState } from '@/lib/player/playerActions'
+import { backwardSeconds, backwardTime, debouncedHideControls, forwardSeconds, forwardTime, moveToVideoFraction, play, toggleCinemaMode, toggleFullScreen, togglePlayState } from '@/lib/player/playerActions'
 import { usePlayerStore } from '@/stores/usePlayerStore'
 import { Controls } from './Controls'
 import { useMetadata } from '@/hooks/useMetadata'
+import { AUTO_PLAY } from '@/constants/player'
 
 interface Props {
   id: string
@@ -40,6 +41,8 @@ export function Player ({ id }: Props) {
 
       await player.attach(video!)
       await player.load(getManifest(id!))
+
+      if (AUTO_PLAY) play()
     }
 
     init().catch(console.error)
