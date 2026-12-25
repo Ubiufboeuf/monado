@@ -63,7 +63,7 @@ export function QualityPanel ({ isOpen, setIsOpen }: Props) {
   }, [currentQuality])
 
   return (
-    <div ref={panelRef} class='absolute z-2 right-3 bottom-14 flex flex-col pb-2 h-fit w-52 rounded-lg overflow-hidden bg-base-dark' hidden={!isOpen}>
+    <div ref={panelRef} class='absolute z-2 right-3 bottom-18 flex flex-col pb-2 h-fit w-52 rounded-lg overflow-hidden bg-base-dark' hidden={!isOpen}>
       <div class='flex items-center gap-4 p-3 px-4 border-b border-b-neutral-600/60 uppercase tracking-wider mb-2'>
         <span class='text-neutral-400 text-xs'>Resoluciones</span>
       </div>
