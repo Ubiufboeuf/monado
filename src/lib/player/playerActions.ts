@@ -9,20 +9,31 @@ export function toggleCinemaMode () {
   document.documentElement.setAttribute('data-player-layout', newState)
 }
 
-export async function togglePlayState () {
+export async function play () {
   const { element, setIsPlaying } = usePlayerStore.getState()
   if (!element) return
-  
-  const isPaused = element.paused
-  
-  if (isPaused) {
-    await element.play()
-  } else {
-    element.pause()
-  }
 
-  const isNowPaused = element.paused
-  setIsPlaying(!isNowPaused)
+  await element.play()
+  setIsPlaying(!element.paused)
+}
+
+export function pause () {
+  const { element, setIsPlaying } = usePlayerStore.getState()
+  if (!element) return
+
+  element.pause()
+  setIsPlaying(!element.paused)
+}
+
+export async function togglePlayState () {
+  const { element } = usePlayerStore.getState()
+  if (!element) return
+
+  if (element.paused) {
+    await play()
+  } else {
+    pause()
+  }
 }
 
 export async function toggleFullScreen () {
@@ -38,35 +49,29 @@ export async function toggleFullScreen () {
   setInFullScreen(isNowInFullScreen)
 }
 
-export function backwardTime () {
+export function seekTo (time: number) {
   const { element } = usePlayerStore.getState()
   if (!element) return
 
-  element.currentTime -= 5
+  element.currentTime = time
 }
 
-export function forwardTime () {
+export function seekBy (seconds: number) {
   const { element } = usePlayerStore.getState()
   if (!element) return
 
-  element.currentTime += 5
+  seekTo(element.currentTime + seconds)
 }
 
-export const backwardSeconds = (time = 5) => () => {
-  const { element } = usePlayerStore.getState()
-  if (!element) return
+export const backwardSeconds = (seconds = 5) => () => seekBy(-seconds)
+export const forwardSeconds = (seconds = 5) => () => seekBy(seconds)
 
-  element.currentTime -= time
-}
-
-export const forwardSeconds = (time = 5) => () => {
-  const { element } = usePlayerStore.getState()
-  if (!element) return
-
-  element.currentTime += time
-}
+export const backwardTime = backwardSeconds()
+export const forwardTime = forwardSeconds()
 
 export function showControls () {
+  debouncedHideControls.cancel()
+  
   const { setAreControlsVisible } = usePlayerStore.getState()
   setAreControlsVisible(true)
 }

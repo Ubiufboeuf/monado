@@ -1,19 +1,21 @@
-/* eslint-disable @typescript-eslint/no-this-alias */
-/* eslint-disable @typescript-eslint/no-explicit-any */
-/* eslint-disable @typescript-eslint/no-unsafe-function-type */
+export function debounce<T, A extends unknown[]> (func: (this: T, ...args: A) => unknown, timeout: number) {
+  let timeoutId: ReturnType<typeof setTimeout> | undefined
 
-export function debounce<T extends Function> (func: (this: T, ...args: any[]) => any, timeout: number): any {
-  let timeoutId: NodeJS.Timeout | null = null
+  function cancel () {
+    clearTimeout(timeoutId)
+    timeoutId = undefined
+  }
 
-  return function (this: T, ...args: any[]) {
-    const context = this
-    
-    if (timeoutId) {
-      clearTimeout(timeoutId)
-    }
+  function debounced (this: T, ...args: A) {
+    cancel()
 
     timeoutId = setTimeout(() => {
-      func.apply(context, args)
+      timeoutId = undefined
+      func.apply(this, args)
     }, timeout)
   }
+
+  debounced.cancel = cancel
+
+  return debounced
 }
