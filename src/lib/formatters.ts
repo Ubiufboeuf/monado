@@ -18,3 +18,29 @@ export function formatCompact (value: number = 0) {
     maximumFractionDigits: 1
   }).format(value)
 }
+
+export function formatDate (utc: string) {
+  const instant = Temporal.Instant.from(utc)
+  const now = Temporal.Now.instant()
+  const seconds = now.since(instant).total('seconds')
+
+  const formatter = new Intl.RelativeTimeFormat('es', {
+    numeric: 'always'
+  })
+
+  const units = [
+    ['year', 31_536_000],
+    ['month', 2_592_000],
+    ['week', 604_800],
+    ['day', 86_400],
+    ['hour', 3_600],
+    ['minute', 60],
+    ['second', 1]
+  ] as const
+
+  for (const [unit, value] of units) {
+    if (Math.abs(seconds) >= value || unit === 'second') {
+      return formatter.format(-Math.trunc(seconds / value), unit)
+    }
+  }
+}

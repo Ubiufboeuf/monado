@@ -1,5 +1,5 @@
 import { useRecomendations } from '@/hooks/useRecomendations'
-import { VideoCard } from '../videos/VideoCard'
+import { VideoListCard } from '../videos/VideoListCard'
 
 export function Recomendations ({ id }: { id: string }) {
   const recomendations = useRecomendations(id)
@@ -15,7 +15,7 @@ export function Recomendations ({ id }: { id: string }) {
   return (
     <section class='flex flex-col gap-6 xs:gap-2'>
       { recomendations.map((recomendation) => (
-        <VideoCard
+        <VideoListCard
           key={`video-card-${recomendation.id}`}
           to={`/watch?v=${recomendation.id}`}
           video={recomendation}
