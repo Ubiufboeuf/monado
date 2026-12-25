@@ -26,9 +26,10 @@
   --color-pink-gradient: linear-gradient(to right, var(--color-pink-start), var(--color-pink-end));
 
   /* dimensiones */
-  --container-aside: 240px;
-  --container-navbar: calc(100% - var(--container-aside));
-
+  --container-sidebar: 240px;
+  --container-navbar: calc(100% - var(--container-sidebar));
+  
+  --spacing-sidebar: 240px;
   --spacing-tbh: 72px; /* tab bar height */
   --spacing-smw: 72px; /* sidebar mini width */
   

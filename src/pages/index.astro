@@ -8,11 +8,11 @@ const path = Astro.url.pathname
 ---
 
 <Layout scrollbarStable>
-	<main class='h-full w-full pt-14 sm:pl-smw'>
+	<main class='h-full w-full pt-14'>
 		<Sidebar pathname={path} client:load />
 		<SidebarMini pathname={path} client:load />
 		
-		<section class='h-full w-full'>
+		<section class='h-full w-full ml:sidebar-open:pl-sidebar sm:pl-smw'>
 			<HomeContent client:load />
 		</section>
 	</main>

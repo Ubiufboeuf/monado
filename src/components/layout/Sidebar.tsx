@@ -36,7 +36,7 @@ export function Sidebar ({ pathname, class: className = '' }: Props) {
       <aside
         ref={sidebarRef}
         id='sidebar'
-        class={`${className} group fixed top-14 -left-60 sidebar-open:left-0 z-100 w-60 h-[calc(100dvh-56px)] bg-base-dark`}
+        class={`${className} group fixed top-14 -left-sidebar sidebar-open:left-0 z-100 w-sidebar h-[calc(100dvh-56px)] bg-base-dark`}
       >
         <div class='h-full w-full max-h-full flex flex-col items-center gutter-stable px-3 pr-1 pb-2 overflow-y-scroll scrollbar-thin [scrollbar-color:gray_transparent] not-shr:[scrollbar-color:transparent_transparent]'>
           { sidebarItems.map((section) => (
