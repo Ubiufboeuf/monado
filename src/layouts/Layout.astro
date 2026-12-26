@@ -35,6 +35,20 @@ const detectedType = mobileRegex.test(userAgent)
 		<link rel='icon' type='image/svg+xml' href='/favicon.svg' />
 		<link rel='icon' href='/favicon.ico' />
 		<title>{title ? `${title} - Monado` : 'Monado'}</title>
+		<script is:inline>
+			if (typeof document.startViewTransition === 'function') {
+				const originalTransition = document.startViewTransition.bind(document)
+
+				document.startViewTransition = (...args) => {
+					const transition = originalTransition(...args)
+
+					transition.ready.catch(() => {})
+					transition.skipTransition()
+
+					return transition
+				}
+			}
+		</script>
 		<ClientRouter />
 		<script>
 			import { useUIStore } from '@/stores/useUIStore'
