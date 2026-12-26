@@ -78,12 +78,12 @@ export function Player ({ id }: Props) {
 
   return (
     <div class='relative z-0 h-full w-full desktop:tv:lg:rounded-xl overflow-hidden bg-black'>
-      <div class='relative m-auto flex-1 max-w-full max-h-full aspect-video'>
-        <Image src={metadata?.thumbnail} class='absolute pointer-events-none select-none' />
+      <div class='relative m-auto flex-1 max-w-full max-h-full aspect-video pointer-events-none select-none'>
+        <Image src={metadata?.thumbnail} class='' />
       </div>
       <video
         ref={videoRef}
-        class='absolute h-full w-full aspect-video'
+        class='absolute left-1/2 top-1/2 -translate-1/2 z-1 h-full w-full aspect-video'
         onDurationChange={() => setDuration(videoRef.current?.duration)}
         onTimeUpdate={() => setCurrentTime(videoRef.current?.currentTime)}
       />

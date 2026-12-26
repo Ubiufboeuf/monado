@@ -37,7 +37,7 @@ export function DesktopControls () {
     <QualityPanel isOpen={isQualityOpen} setIsOpen={setIsQualityOpen} />
     
     <div
-      class={`${areControlsVisible ? 'controls' : 'hide'} relative z-1 h-full w-full transition-colors bg-linear-to-t to-20% from-transparent [.controls]:from-black/80 [.hide]:cursor-none`}
+      class={`${areControlsVisible ? 'controls' : 'hide'} absolute z-2 left-1/2 top-1/2 -translate-1/2 h-full w-full transition-colors bg-linear-to-t to-20% from-transparent [.controls]:from-black/80 [.hide]:cursor-none`}
       onClick={togglePlayState}
       onMouseMove={handleShowControls}
       onMouseLeave={handleHideControls}
