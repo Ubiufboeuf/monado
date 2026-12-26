@@ -7,8 +7,15 @@ import preact from '@astrojs/preact'
 import tailwindcss from '@tailwindcss/vite'
 
 import vercel from '@astrojs/vercel'
+import node from '@astrojs/node'
 
 const isDev = process.env.NODE_ENV === 'development'
+const adapter = process.env.ADAPTER
+
+function loadAdapter () {
+  if (adapter === 'node') return node({ mode: 'standalone' })
+  if (!isDev) return vercel()
+}
 
 export default defineConfig({
   integrations: [preact()],
@@ -31,5 +38,5 @@ export default defineConfig({
   },
   
   output: 'server',
-  adapter: isDev ? undefined : vercel()
+  adapter: loadAdapter()
 })

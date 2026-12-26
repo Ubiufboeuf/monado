@@ -13,7 +13,7 @@ export function DesktopControls () {
   const duration = usePlayerStore((state) => state.duration)
   const currentTime = usePlayerStore((state) => state.currentTime)
   
-  const [isQualityOpen, setIsQualityOpen] = useState(true)
+  const [isQualityOpen, setIsQualityOpen] = useState(false)
   const wasPlayingBeforeSlideRef = useRef<boolean>()
   const isSlidingRef = useRef(false)
 
