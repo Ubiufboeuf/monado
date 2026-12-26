@@ -32,6 +32,9 @@ interface PlayerStore {
   setPlayer: (qualities: shaka.Player | undefined) => void
 
   resetPlayback: () => void
+
+  firstRecomendation: string | undefined
+  setFirstRecomendation: (firstRecomendation: string | undefined) => void
 }
 
 export const usePlayerStore = create<PlayerStore>((set) => ({
@@ -70,5 +73,8 @@ export const usePlayerStore = create<PlayerStore>((set) => ({
     currentTime: 0,
     isPlaying: false,
     areControlsVisible: true
-  })
+  }),
+
+  firstRecomendation: undefined,
+  setFirstRecomendation: (firstRecomendation) => set({ firstRecomendation })
 }))

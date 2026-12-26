@@ -8,6 +8,7 @@ import { Controls } from './Controls'
 import { useMetadata } from '@/hooks/useMetadata'
 import { AUTO_PLAY } from '@/constants/player'
 import { Image } from '../ui/Image'
+import { navigate } from 'astro:transitions/client'
 
 interface Props {
   id: string
@@ -16,12 +17,17 @@ interface Props {
 export function Player ({ id }: Props) {
   const videoRef = useRef<HTMLVideoElement>(null)
   const metadata = usePlayerStore((state) => state.metadata)
+  const firstRecomendation = usePlayerStore((state) => state.firstRecomendation)
   const setElement = usePlayerStore((state) => state.setElement)
   const setDuration = usePlayerStore((state) => state.setDuration)
   const setCurrentTime = usePlayerStore((state) => state.setCurrentTime)
   const setPlayer = usePlayerStore((state) => state.setPlayer)
 
   useMetadata(id)
+
+  function navigateToNextVideo () {
+    navigate(`/watch?v=${firstRecomendation}`)
+  }
 
   useEffect(() => {
     const video = videoRef.current
@@ -86,6 +92,7 @@ export function Player ({ id }: Props) {
         class='absolute left-1/2 top-1/2 -translate-1/2 z-1 h-full w-full aspect-video'
         onDurationChange={() => setDuration(videoRef.current?.duration)}
         onTimeUpdate={() => setCurrentTime(videoRef.current?.currentTime)}
+        onEnded={navigateToNextVideo}
       />
       <Controls />
       
