@@ -16,6 +16,7 @@ interface Props {
 
 export function Player ({ id }: Props) {
   const videoRef = useRef<HTMLVideoElement>(null)
+  const player = usePlayerStore((state) => state.player)
   const metadata = usePlayerStore((state) => state.metadata)
   const firstRecomendation = usePlayerStore((state) => state.firstRecomendation)
   const setElement = usePlayerStore((state) => state.setElement)
@@ -26,6 +27,7 @@ export function Player ({ id }: Props) {
   useMetadata(id)
 
   function navigateToNextVideo () {
+    if (!firstRecomendation || firstRecomendation === id) return
     navigate(`/watch?v=${firstRecomendation}`)
   }
 
@@ -33,35 +35,52 @@ export function Player ({ id }: Props) {
     const video = videoRef.current
     if (!video) return
 
-    setElement(video)
-
     shaka.polyfill.installAll()
 
-    const player = new shaka.Player()
-    setPlayer(player)
-
-    async function init () {
-      if (!shaka.Player.isBrowserSupported()) {
-        console.error('Navegador no compatible')
-        return
-      }
-
-      await player.attach(video!)
-      await player.load(getManifest(id!))
-
-      if (AUTO_PLAY) play()
+    if (!shaka.Player.isBrowserSupported()) {
+      console.error('Navegador no compatible')
+      return
     }
 
-    init().catch(console.error)
+    const instance = new shaka.Player()
+    let cancelled = false
+
+    setElement(video)
+
+    instance.attach(video)
+      .then(() => {
+        if (!cancelled) setPlayer(instance)
+      })
+      .catch(console.error)
 
     return () => {
+      cancelled = true
       debouncedHideControls.cancel()
       usePlayerStore.getState().resetPlayback()
-
-      void player.destroy()
+      void instance.destroy()
     }
-  }, [id])
+  }, [])
 
+  useEffect(() => {
+    if (!player) return
+
+    let cancelled = false
+
+    async function load () {
+      await player!.load(getManifest(id))
+
+      if (!cancelled && AUTO_PLAY) await play()
+    }
+
+    load().catch(error => {
+      if (!cancelled) console.error(error)
+    })
+
+    return () => {
+      cancelled = true
+    }
+  }, [id, player])
+  
   useEffect(() => {
     if (!metadata) return
 
