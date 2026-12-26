@@ -49,7 +49,7 @@ export function VideoCard ({ video: { id, title, duration, thumbnail, views, upl
         title={title}
       >
         <section class='w-full aspect-video bg-black xs:rounded-xl flex items-end justify-center relative overflow-hidden'>
-          <div class='h-full w-full bg-neutral-700 relative'>
+          <div class='h-full w-full bg-neutral-700 relative *:pointer-events-none'>
             {/* Fallback */}
             <Image
               src={thumbnail}

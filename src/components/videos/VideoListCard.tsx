@@ -18,7 +18,7 @@ export function VideoListCard ({ video: { creator, duration, id, thumbnail, titl
       title={title}
     >
       <section class='relative flex items-end justify-center h-full aspect-video rounded-lg overflow-hidden'>
-        <div class='relative h-full w-full bg-neutral-700'>
+        <div class='relative h-full w-full bg-neutral-700 *:pointer-events-none'>
             {/* Fallback */}
             <Image
               src={thumbnail}
