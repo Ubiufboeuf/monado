@@ -1,7 +1,7 @@
 import { VideoCardFallback } from '../videos/VideoCardFallback'
 import { HomeError } from './HomeError'
 import { HomeVideos } from './HomeVideos'
-import { useRecomendations } from '@/hooks/useHomeVideos'
+import { useRecomendations } from '@/hooks/useRecomendations'
 
 export function HomeContent () {
   const { isReady, videos, error, cursor, next } = useRecomendations()

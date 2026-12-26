@@ -1,4 +1,4 @@
-import { useRecomendations } from '@/hooks/useHomeVideos'
+import { useRecomendations } from '@/hooks/useRecomendations'
 import { RecomendationsError } from './RecomendationsError'
 import { Recomendations } from './Recomendations'
 import { VideoListCardFallback } from '../videos/VideoListCardFallback'
