@@ -78,7 +78,9 @@ export function Player ({ id }: Props) {
 
   return (
     <div class='relative z-0 h-full w-full desktop:tv:lg:rounded-xl overflow-hidden bg-black'>
-      <Image src={metadata?.thumbnail} class='absolute pointer-events-none select-none' />
+      <div class='relative m-auto flex-1 max-w-full max-h-full aspect-video'>
+        <Image src={metadata?.thumbnail} class='absolute pointer-events-none select-none' />
+      </div>
       <video
         ref={videoRef}
         class='absolute h-full w-full aspect-video'
