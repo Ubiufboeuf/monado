@@ -2,7 +2,7 @@ import { getVideos } from '@/services/videos'
 import type { Video } from '@/types/videoTypes'
 import { useEffect, useState } from 'preact/hooks'
 
-export function useHomeVideos () {
+export function useRecomendations () {
   const [isReady, setIsReady] = useState(false)
   const [videos, setVideos] = useState<Video[]>([])
   const [error, setError] = useState()
@@ -30,5 +30,5 @@ export function useHomeVideos () {
       .finally(() => setIsReady(true))
   }, [])
 
-  return { isReady, videos, error, next: () => next(cursor) }
+  return { isReady, videos, error, cursor, next: () => next(cursor) }
 }
