@@ -6,6 +6,7 @@ import { validateVideo } from '@/validations/videos'
 interface GetVideosArgs {
   amount?: number
   cursor?: string | null
+  id?: string
 }
 
 interface GetVideosResult {
@@ -13,10 +14,10 @@ interface GetVideosResult {
   cursor: string
 }
 
-export async function getVideos ({ amount = VIDEOS_LIMIT_PER_REQUEST, cursor = null }: GetVideosArgs = {}): Promise<GetVideosResult | undefined> {
+export async function getVideos ({ id, amount = VIDEOS_LIMIT_PER_REQUEST, cursor = null }: GetVideosArgs = {}): Promise<GetVideosResult | undefined> {
   const limitedAmount = limit(1, amount, VIDEOS_LIMIT_PER_REQUEST)
 
-  const res = await fetch(`${ENDPOINTS.RECOMENDATIONS}?limit=${limitedAmount}&cursor=${cursor}`)
+  const res = await fetch(`${ENDPOINTS.RECOMENDATIONS}?limit=${limitedAmount}&cursor=${cursor}&skip=${id}`)
   const data = await res.json()
 
   const videos: Video[] = []

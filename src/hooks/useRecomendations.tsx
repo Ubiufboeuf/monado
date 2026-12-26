@@ -2,14 +2,18 @@ import { getVideos } from '@/services/videos'
 import type { Video } from '@/types/videoTypes'
 import { useEffect, useState } from 'preact/hooks'
 
-export function useRecomendations () {
+interface Props {
+  id?: string
+}
+
+export function useRecomendations ({ id }: Props = {}) {
   const [isReady, setIsReady] = useState(false)
   const [videos, setVideos] = useState<Video[]>([])
   const [error, setError] = useState()
   const [cursor, setCursor] = useState<string>()
 
   async function next (cursor?: string) {
-    return getVideos({ cursor })
+    return getVideos({ cursor, id })
       .then((result) => {
         if (!result) throw new Error('No se pudo conectar con el servidor')
 
