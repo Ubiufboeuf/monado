@@ -1,0 +1,22 @@
+---
+import Layout from '@/layouts/Layout.astro'
+import { Sidebar } from '@/components/layout/Sidebar'
+import { SidebarMini } from '@/components/layout/SidebarMini'
+import { SearchVideosContent } from '@/components/search/SearchVideosContent'
+
+const path = Astro.url.pathname
+const query = Astro.url.searchParams.get('q')
+
+if (!query) return Astro.redirect('/')
+---
+
+<Layout scrollbarStable>
+  <main class='h-full w-full pt-14'>
+    <Sidebar pathname={path} client:load />
+		<SidebarMini pathname={path} client:load />
+		
+		<section class='h-full w-full ml:sidebar-open:pl-sidebar sm:pl-smw'>
+      <SearchVideosContent query={query} client:load />
+    </section>
+  </main>
+</Layout>

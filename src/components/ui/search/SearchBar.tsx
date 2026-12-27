@@ -39,7 +39,7 @@ export function SearchBar ({ id, search, class: className = '' }: Props) {
     const query = inputRef.current?.value
     if (!query || !query.trim()) return
     
-    location.href = `/?search=${encodeURIComponent(query)}`
+    location.href = `/search?q=${encodeURIComponent(query)}`
   }
 
   function resetSearch () {
