@@ -1,5 +1,6 @@
 ---
 import { Player } from '@/components/player/Player'
+import { LoadVideo } from '@/components/watch/LoadVideo';
 import { RecomendationsContent } from '@/components/watch/RecomendationsContent'
 import Layout from '@/layouts/Layout.astro'
 
@@ -8,6 +9,8 @@ if (!id) return Astro.redirect('/')
 ---
 
 <Layout scrollbarStable>
+  <LoadVideo client:load />
+  
   <section class='
     h-full w-full min-h-fit desktop:tv:lg:p-4 grid gap-4 mt-14
     [grid-template-areas:"p""d""s"] grid-cols-1 grid-rows-[repeat(3,auto)]
@@ -15,9 +18,7 @@ if (!id) return Astro.redirect('/')
     desktop:cinema:lg:[grid-template-areas:"p_p""d_s"]
   '>
     <div class='[grid-area:p] w-full cinema:max-h-[70dvh] aspect-video shrink-0'>
-      <Player id={id} client:only>
-        <div slot='fallback' class='h-full w-full desktop:tv:lg:rounded-xl bg-black' />
-      </Player>
+      <Player client:load transition:persist />
     </div>
     <div class='[grid-area:s] w-full lg:max-w-[38dvw]'>
       <RecomendationsContent id={id} client:idle />

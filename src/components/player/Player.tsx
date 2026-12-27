@@ -1,110 +1,24 @@
-import { getManifest } from '@/lib/api'
-import { useEffect, useRef } from 'preact/hooks'
-import shaka from 'shaka-player'
+import { useRef } from 'preact/hooks'
 import { Keybinds } from '../Keybinds'
-import { backwardSeconds, backwardTime, debouncedHideControls, forwardSeconds, forwardTime, moveToVideoFraction, play, toggleCinemaMode, toggleFullScreen, togglePlayState } from '@/lib/player/playerActions'
+import { backwardSeconds, backwardTime, forwardSeconds, forwardTime, moveToVideoFraction, toggleCinemaMode, toggleFullScreen, togglePlayState } from '@/lib/player/playerActions'
 import { usePlayerStore } from '@/stores/usePlayerStore'
 import { Controls } from './Controls'
-import { useMetadata } from '@/hooks/useMetadata'
-import { AUTO_PLAY } from '@/constants/player'
 import { Image } from '../ui/Image'
-import { navigate } from 'astro:transitions/client'
+import { useLoadPlayer } from '@/hooks/useLoadPlayer'
 
-interface Props {
-  id: string
-}
-
-export function Player ({ id }: Props) {
+export function Player () {
   const videoRef = useRef<HTMLVideoElement>(null)
-  const player = usePlayerStore((state) => state.player)
   const metadata = usePlayerStore((state) => state.metadata)
-  const firstRecomendation = usePlayerStore((state) => state.firstRecomendation)
-  const setElement = usePlayerStore((state) => state.setElement)
   const setDuration = usePlayerStore((state) => state.setDuration)
   const setCurrentTime = usePlayerStore((state) => state.setCurrentTime)
-  const setPlayer = usePlayerStore((state) => state.setPlayer)
+  const navigateToNextVideo = usePlayerStore((state) => state.navigateToNextVideo)
 
-  useMetadata(id)
-
-  function navigateToNextVideo () {
-    if (!firstRecomendation || firstRecomendation === id) return
-    navigate(`/watch?v=${firstRecomendation}`)
-  }
-
-  useEffect(() => {
-    const video = videoRef.current
-    if (!video) return
-
-    shaka.polyfill.installAll()
-
-    if (!shaka.Player.isBrowserSupported()) {
-      console.error('Navegador no compatible')
-      return
-    }
-
-    const instance = new shaka.Player()
-    let cancelled = false
-
-    setElement(video)
-
-    instance.attach(video)
-      .then(() => {
-        if (!cancelled) setPlayer(instance)
-      })
-      .catch(console.error)
-
-    return () => {
-      cancelled = true
-      debouncedHideControls.cancel()
-      usePlayerStore.getState().resetPlayback()
-      void instance.destroy()
-    }
-  }, [])
-
-  useEffect(() => {
-    if (!player) return
-
-    let cancelled = false
-
-    async function load () {
-      await player!.load(getManifest(id))
-
-      if (!cancelled && AUTO_PLAY) await play()
-    }
-
-    load().catch(error => {
-      if (!cancelled) console.error(error)
-    })
-
-    return () => {
-      cancelled = true
-    }
-  }, [id, player])
-  
-  useEffect(() => {
-    if (!metadata) return
-
-    const title = metadata.title ?? 'unknown_title'
-    const artist = metadata.creator.name ?? 'unknown_artist'
-    const src = metadata.thumbnail ?? 'unknown_thumbnail'
-
-    navigator.mediaSession.metadata = new MediaMetadata({
-      title,
-      artist,
-      artwork: [
-        {
-          src,
-          sizes: '512x512',
-          type: 'image/jpeg'
-        }
-      ]
-    })
-  }, [metadata])
+  useLoadPlayer({ videoRef })
 
   return (
     <div class='relative z-0 h-full w-full desktop:tv:lg:rounded-xl overflow-hidden bg-black'>
       <div class='relative m-auto flex-1 max-w-full max-h-full aspect-video pointer-events-none select-none'>
-        <Image src={metadata?.thumbnail} class='' />
+        <Image src={metadata?.thumbnail} />
       </div>
       <video
         ref={videoRef}

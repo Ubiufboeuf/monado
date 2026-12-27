@@ -1,5 +1,6 @@
 import type { PlayerLayout } from '@/types/playerTypes'
 import type { Video } from '@/types/videoTypes'
+import { navigate } from 'astro:transitions/client'
 import type shaka from 'shaka-player'
 import { create } from 'zustand'
 
@@ -35,9 +36,11 @@ interface PlayerStore {
 
   firstRecomendation: string | undefined
   setFirstRecomendation: (firstRecomendation: string | undefined) => void
+
+  navigateToNextVideo: () => void
 }
 
-export const usePlayerStore = create<PlayerStore>((set) => ({
+export const usePlayerStore = create<PlayerStore>((set, get) => ({
   element: undefined,
   setElement: (element) => set({ element }),
   
@@ -76,5 +79,17 @@ export const usePlayerStore = create<PlayerStore>((set) => ({
   }),
 
   firstRecomendation: undefined,
-  setFirstRecomendation: (firstRecomendation) => set({ firstRecomendation })
+  setFirstRecomendation: (firstRecomendation) => set({ firstRecomendation }),
+
+  navigateToNextVideo () {
+    const { metadata, firstRecomendation } = get()
+    console.log({
+      current: metadata?.id,
+      next: firstRecomendation,
+      visibility: document.visibilityState
+    })
+    if (!firstRecomendation || firstRecomendation === metadata?.id) return
+    
+    navigate(`/watch?v=${firstRecomendation}`)
+  }
 }))

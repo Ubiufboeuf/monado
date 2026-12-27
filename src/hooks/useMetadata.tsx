@@ -2,19 +2,23 @@ import { getMetadata } from '@/services/videos'
 import { usePlayerStore } from '@/stores/usePlayerStore'
 import { useEffect, useState } from 'preact/hooks'
 
-export function useMetadata (id: string | undefined) {
+export function useMetadata () {
   const metadata = usePlayerStore((state) => state.metadata)
   const setMetadata = usePlayerStore((state) => state.setMetadata)
 
-  const [isReady, setIsReady] = useState(false)
+  const [id, setId] = useState<string>()
   const [error, setError] = useState<unknown>()
 
+  useEffect(() => {
+    const url = new URL(location.href)
+    setId(url.searchParams.get('v') ?? undefined)
+  }, [])
+  
   useEffect(() => {
     if (!id) return
 
     let cancelled = false
 
-    setIsReady(false)
     setError(undefined)
     setMetadata(undefined)
 
@@ -28,14 +32,31 @@ export function useMetadata (id: string | undefined) {
       .catch((err) => {
         if (!cancelled) setError(err)
       })
-      .finally(() => {
-        if (!cancelled) setIsReady(true)
-      })
 
     return () => {
       cancelled = true
     }
   }, [id])
 
-  return { isReady, metadata, error }
+  useEffect(() => {
+    if (!metadata) return
+
+    const title = metadata.title ?? 'unknown_title'
+    const artist = metadata.creator.name ?? 'unknown_artist'
+    const src = metadata.thumbnail ?? 'unknown_thumbnail'
+
+    navigator.mediaSession.metadata = new MediaMetadata({
+      title,
+      artist,
+      artwork: [
+        {
+          src,
+          sizes: '512x512',
+          type: 'image/jpeg'
+        }
+      ]
+    })
+  }, [metadata])
+
+  return { metadata, error }
 }
