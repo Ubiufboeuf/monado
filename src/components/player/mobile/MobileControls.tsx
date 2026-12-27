@@ -1,5 +1,5 @@
 import { IconChevron, IconFullScreen, IconNext, IconPlayState, IconResolution, IconSettings, IconSubtitles } from '@/components/ui/Icons'
-import { Button } from './Button'
+import { Button } from '../Button'
 import { usePlayerStore } from '@/stores/usePlayerStore'
 import { backwardTime, forwardTime, showControlsAndScheduleHide, toggleControlsVisibility, toggleFullScreen, togglePlayState } from '@/lib/player/playerActions'
 import type { Resolution } from '@/types/videoTypes'

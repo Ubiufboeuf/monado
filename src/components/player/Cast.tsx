@@ -1,6 +1,6 @@
 
 import { useEffect, useRef, useState } from 'preact/hooks'
-import { Button } from './mobile/Button'
+import { Button } from './Button'
 import { IconCast } from '../ui/Icons'
 import { getManifest } from '@/lib/api'
 

@@ -1,7 +1,7 @@
 import { hideControls, pause, play, seekTo, showControls, showControlsAndScheduleHide, toggleCinemaMode, toggleFullScreen, togglePictureInPicture, togglePlayState } from '@/lib/player/playerActions'
 import { usePlayerStore } from '@/stores/usePlayerStore'
 import { useEffect, useRef, useState } from 'preact/hooks'
-import { Button } from '../mobile/Button'
+import { Button } from '../Button'
 import { IconChat, IconCinema, IconFullScreen, IconNext, IconMiniPlayer, IconPlayState, IconResolution, IconSettings, IconSubtitles, IconVolume } from '@/components/ui/Icons'
 import { QualityPanel } from './QualityPanel'
 import { Slider } from '@/components/ui/Slider'
