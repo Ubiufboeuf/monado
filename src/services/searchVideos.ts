@@ -17,7 +17,7 @@ interface GetSearchResultsResult {
 export async function getSearchResults ({ query, amount = VIDEOS_LIMIT_PER_REQUEST, cursor = null }: GetSearchResultsArgs = {}): Promise<GetSearchResultsResult | undefined> {
   const limitedAmount = limit(1, amount, VIDEOS_LIMIT_PER_REQUEST)
 
-  const res = await fetch(`${ENDPOINTS.SEARCH}?q=${query}`)
+  const res = await fetch(`${ENDPOINTS.SEARCH}?q=${query}&limit=${limitedAmount}&cursor=${cursor}`)
   const data = await res.json()
 
   const results: Video[] = []
