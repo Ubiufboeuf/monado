@@ -89,7 +89,7 @@ export function Slider ({ id, class: className, color, background, stopPropagati
       onLostPointerCapture={handleLostCapture}
       onClick={e => stopPropagation && e.stopPropagation()}
     >
-      <div class={`${color} absolute top-1/2 -translate-1/2 h-full scale-200 aspect-square rounded-full`} style={{ left: `${progress}%` }} />
+      <div class={`${color} thumb absolute top-1/2 -translate-1/2 h-full scale-200 aspect-square rounded-full`} style={{ left: `${progress}%` }} />
       <div class={`${background} h-full w-full rounded-full overflow-hidden`}>
         <div class={`${color} h-full`} style={{ width: `${progress}%` }} />
       </div>

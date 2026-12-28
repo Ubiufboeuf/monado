@@ -1,10 +1,12 @@
 import { hideControls, pause, play, seekTo, showControls, showControlsAndScheduleHide, toggleCinemaMode, toggleFullScreen, togglePictureInPicture, togglePlayState } from '@/lib/player/playerActions'
 import { usePlayerStore } from '@/stores/usePlayerStore'
 import { useEffect, useRef, useState } from 'preact/hooks'
-import { Button } from '../Button'
-import { IconChat, IconCinema, IconFullScreen, IconNext, IconMiniPlayer, IconPlayState, IconResolution, IconSettings, IconSubtitles, IconVolume } from '@/components/ui/Icons'
+import { Button } from '../shared/Button'
+import { IconChat, IconCinema, IconFullScreen, IconNext, IconMiniPlayer, IconPlayState, IconResolution, IconSettings, IconSubtitles } from '@/components/ui/Icons'
 import { QualityPanel } from './QualityPanel'
 import { Slider } from '@/components/ui/Slider'
+import { TimeControl } from '../shared/TimeControl'
+import { VolumeControl } from './VolumeControl'
 
 export function DesktopControls () {
   const areControlsVisible = usePlayerStore((state) => state.areControlsVisible)
@@ -75,7 +77,8 @@ export function DesktopControls () {
               {/* Controles izquierdos */}
               <Button class='static size-10' onClick={togglePlayState} icon={() => <IconPlayState isPlaying={isPlaying} />} iconClass='size-7' />
               <Button class='static size-10' icon={IconNext} iconClass='size-7' />
-              <Button class='static size-10' icon={IconVolume} iconClass='size-7' />
+              <VolumeControl />
+              <TimeControl />
             </div>
 
             <div class='flex items-center gap-1'>

@@ -1,6 +1,6 @@
 import { useEffect } from 'preact/compat' // O 'preact/hooks' si usas Preact
 
-interface KeybindsProps {
+export interface KeybindsProps {
   keys: string
   size?: 'sm' | 'md' | 'lg'
   onBind?: (event: KeyboardEvent) => void
@@ -9,9 +9,10 @@ interface KeybindsProps {
   relax?: 'any-special'
   class?: string
   hidden?: boolean
+  render?: boolean
 }
 
-export function Keybinds ({ keys, onBind, onRelease, when = true, relax, class: className = '', hidden }: KeybindsProps) {
+export function Keybinds ({ keys, onBind, onRelease, when = true, relax, class: className = '', hidden, render = true }: KeybindsProps) {
   useEffect(() => {
     if (!onBind) return
 
@@ -70,7 +71,7 @@ export function Keybinds ({ keys, onBind, onRelease, when = true, relax, class: 
 
   const displayKeys = keys.split(/[\s+]+/)
 
-  return (
+  return render && (
     <span class={`${className} flex items-center gap-1 pointer-events-none select-none`} hidden={hidden}>
       { displayKeys.map((k, i) => <kbd key={`${k}-${i}`} class=''>{k}</kbd>) }
     </span>

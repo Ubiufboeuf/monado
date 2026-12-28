@@ -1,6 +1,7 @@
 import { usePlayerStore } from '@/stores/usePlayerStore'
 import { debounce } from '../time'
 import { TIME_TO_HIDE_CONTROLS } from '@/constants/player'
+import { limit } from '../utils'
 
 export function toggleCinemaMode () {
   const { playerLayout, setPlayerLayout } = usePlayerStore.getState()
@@ -109,4 +110,30 @@ export const moveToVideoFraction = (fraction: number) => () => {
   if (!element) return
   const part = element.duration / 10 * fraction
   element.currentTime = part
+}
+
+export function mute () {
+  const { setMuted } = usePlayerStore.getState()
+  setMuted(true)
+}
+
+export function unmute () {
+  const { setMuted } = usePlayerStore.getState()
+  setMuted(false)
+}
+
+export function toggleMute () {
+  const { muted } = usePlayerStore.getState()
+  if (muted) unmute()
+  else mute()
+}
+
+export function volumeUp (amount: number = 0.05) {
+  const { volume, setVolume } = usePlayerStore.getState()
+  setVolume(limit(0, volume + amount, 1))
+}
+
+export function volumeDown (amount: number = -0.05) {
+  const { volume, setVolume } = usePlayerStore.getState()
+  setVolume(limit(0, volume + amount, 1))
 }

@@ -29,6 +29,12 @@ interface PlayerStore {
   duration: number | undefined
   setDuration: (duration: number | undefined) => void
 
+  volume: number
+  setVolume: (volume: number) => void
+
+  muted: boolean
+  setMuted: (muted: boolean) => void
+
   player: shaka.Player | undefined
   setPlayer: (qualities: shaka.Player | undefined) => void
 
@@ -64,6 +70,12 @@ export const usePlayerStore = create<PlayerStore>((set, get) => ({
 
   duration: undefined,
   setDuration: (duration) => set({ duration }),
+  
+  volume: 1,
+  setVolume: (volume) => set({ volume }),
+  
+  muted: false,
+  setMuted: (muted) => set({ muted }),
 
   player: undefined,
   setPlayer: (player) => set({ player }),
