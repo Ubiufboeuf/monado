@@ -1,6 +1,5 @@
 /* eslint-disable react/no-unknown-property */
 import { useRef } from 'preact/hooks'
-import { Keybinds } from '../Keybinds'
 import { backwardSeconds, backwardTime, forwardSeconds, forwardTime, moveToVideoFraction, toggleCinemaMode, toggleFullScreen, toggleMute, togglePlayState, volumeDown, volumeUp } from '@/lib/player/playerActions'
 import { usePlayerStore } from '@/stores/usePlayerStore'
 import { Controls } from './Controls'

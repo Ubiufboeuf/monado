@@ -6,6 +6,7 @@ import { usePlayerStore } from '@/stores/usePlayerStore'
 import { getManifest } from '@/lib/api'
 import { AUTO_PLAY } from '@/constants/player'
 import { play } from '@/lib/player/playerActions'
+import { useMediaSession } from './useMediaSession'
 
 interface Props {
   videoRef: RefObject<HTMLVideoElement>
@@ -16,6 +17,8 @@ export function useLoadPlayer ({ videoRef }: Props) {
   const playerRef = useRef<Shaka.Player>()
   const metadata = usePlayerStore((state) => state.metadata)
 
+  useMediaSession()
+  
   useEffect(() => {
     import('shaka-player')
       .then(({ default: shaka }) => setShaka(shaka))

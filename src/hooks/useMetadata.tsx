@@ -38,25 +38,5 @@ export function useMetadata () {
     }
   }, [id])
 
-  useEffect(() => {
-    if (!metadata) return
-
-    const title = metadata.title ?? 'unknown_title'
-    const artist = metadata.creator.name ?? 'unknown_artist'
-    const src = metadata.thumbnail ?? 'unknown_thumbnail'
-
-    navigator.mediaSession.metadata = new MediaMetadata({
-      title,
-      artist,
-      artwork: [
-        {
-          src,
-          sizes: '512x512',
-          type: 'image/jpeg'
-        }
-      ]
-    })
-  }, [metadata])
-
   return { metadata, error }
 }

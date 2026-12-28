@@ -14,6 +14,7 @@ export function DesktopControls () {
   const playerLayout = usePlayerStore((state) => state.playerLayout)
   const duration = usePlayerStore((state) => state.duration)
   const currentTime = usePlayerStore((state) => state.currentTime)
+  const navigateToNextVideo = usePlayerStore((state) => state.navigateToNextVideo)
   
   const [isQualityOpen, setIsQualityOpen] = useState(false)
   const wasPlayingBeforeSlideRef = useRef<boolean>()
@@ -76,7 +77,7 @@ export function DesktopControls () {
             <div class='flex items-center gap-1'>
               {/* Controles izquierdos */}
               <Button class='static size-10' onClick={togglePlayState} icon={() => <IconPlayState isPlaying={isPlaying} />} iconClass='size-7' />
-              <Button class='static size-10' icon={IconNext} iconClass='size-7' />
+              <Button class='static size-10' icon={IconNext} iconClass='size-7' onClick={navigateToNextVideo} />
               <VolumeControl />
               <TimeControl />
             </div>

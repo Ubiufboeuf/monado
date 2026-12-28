@@ -43,7 +43,11 @@ interface PlayerStore {
   firstRecomendation: string | undefined
   setFirstRecomendation: (firstRecomendation: string | undefined) => void
 
+  playbackHistory: string[]
+  playbackHistoryIndex: number
+  
   navigateToNextVideo: () => void
+  navigateToPrevVideo: () => void
 }
 
 export const usePlayerStore = create<PlayerStore>((set, get) => ({
@@ -54,7 +58,25 @@ export const usePlayerStore = create<PlayerStore>((set, get) => ({
   setPlayerLayout: (playerLayout) => set({ playerLayout }),
 
   metadata: undefined,
-  setMetadata: (metadata) => set({ metadata }),
+  setMetadata (metadata) {
+    const { playbackHistory, playbackHistoryIndex } = get()
+
+    if (!metadata || playbackHistory[playbackHistoryIndex] === metadata.id) {
+      set({ metadata })
+      return
+    }
+
+    const history = [
+      ...playbackHistory.slice(0, playbackHistoryIndex + 1),
+      metadata.id
+    ]
+
+    set({
+      metadata,
+      playbackHistory: history,
+      playbackHistoryIndex: history.length - 1
+    })
+  },
 
   isPlaying: false,
   setIsPlaying: (isPlaying) => set({ isPlaying }),
@@ -87,21 +109,41 @@ export const usePlayerStore = create<PlayerStore>((set, get) => ({
     duration: undefined,
     currentTime: 0,
     isPlaying: false,
-    areControlsVisible: true
+    areControlsVisible: true,
+    firstRecomendation: undefined
   }),
 
   firstRecomendation: undefined,
   setFirstRecomendation: (firstRecomendation) => set({ firstRecomendation }),
 
+  playbackHistory: [],
+  playbackHistoryIndex: -1,
+
   navigateToNextVideo () {
-    const { metadata, firstRecomendation } = get()
-    console.log({
-      current: metadata?.id,
-      next: firstRecomendation,
-      visibility: document.visibilityState
-    })
-    if (!firstRecomendation || firstRecomendation === metadata?.id) return
-    
-    navigate(`/watch?v=${firstRecomendation}`)
+    const { playbackHistory, playbackHistoryIndex, firstRecomendation } = get()
+
+    const index = playbackHistoryIndex + 1
+    const id = playbackHistory[index]
+
+    if (id) {
+      set({ playbackHistoryIndex: index })
+      navigate(`/watch?v=${id}`)
+      return
+    }
+
+    if (firstRecomendation) {
+      navigate(`/watch?v=${firstRecomendation}`)
+    }
+  },
+
+  navigateToPrevVideo () {
+    const { playbackHistory, playbackHistoryIndex } = get()
+    const index = playbackHistoryIndex - 1
+    const id = playbackHistory[index]
+
+    if (!id) return
+
+    set({ playbackHistoryIndex: index })
+    navigate(`/watch?v=${id}`)
   }
 }))
