@@ -11,29 +11,45 @@ interface GetSearchResultsArgs {
 
 interface GetSearchResultsResult {
   videos: Video[]
-  cursor: string
+  cursor: string | null
 }
 
-export async function getSearchResults ({ query, amount = VIDEOS_LIMIT_PER_REQUEST, cursor = null }: GetSearchResultsArgs = {}): Promise<GetSearchResultsResult | undefined> {
-  const limitedAmount = limit(1, amount, VIDEOS_LIMIT_PER_REQUEST)
+export async function getSearchResults ({ query, amount = VIDEOS_LIMIT_PER_REQUEST, cursor = null }: GetSearchResultsArgs = {}): Promise<GetSearchResultsResult> {
+  if (!query?.trim()) {
+    return { videos: [], cursor: null }
+  }
 
-  const res = await fetch(`${ENDPOINTS.SEARCH}?q=${query}&limit=${limitedAmount}&cursor=${cursor}`)
+  const limitedAmount = limit(1, amount, VIDEOS_LIMIT_PER_REQUEST)
+  const params = new URLSearchParams({ q: query.trim(), limit: String(limitedAmount) })
+
+  if (cursor !== null) params.set('cursor', cursor)
+
+  const res = await fetch(`${ENDPOINTS.SEARCH}?${params}`)
+
+  if (!res.ok) {
+    throw new Error(`Error de búsqueda: HTTP ${res.status}`)
+  }
+
   const data = await res.json()
 
-  const results: Video[] = []
+  if (!data || !Array.isArray(data.videos) || (data.nextCursor !== null && typeof data.nextCursor !== 'string')) {
+    throw new Error('Respuesta de búsqueda inválida')
+  }
+
+  const videos: Video[] = []
 
   for (const video of data.videos) {
-    const videoValidation = validateVideo(video)
-    if (!videoValidation.success) continue
+    const validation = validateVideo(video)
+    if (!validation.success) continue
 
-    results.push({
-      ...videoValidation.data,
-      thumbnail: `${ENDPOINTS.THUMBNAILS}/${videoValidation.data.thumbnail}`
+    videos.push({
+      ...validation.data,
+      thumbnail: `${ENDPOINTS.THUMBNAILS}/${validation.data.thumbnail}`
     })
   }
 
   return {
-    cursor: data.nextCursor,
-    videos: results
+    videos,
+    cursor: data.nextCursor
   }
 }
